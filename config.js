@@ -3,7 +3,7 @@
    ============================================================= */
 window.CHAKRAWYUHA_CONFIG = {
   // Paste your Google Form / registration URL here:
-  registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLScxcCDr7CNVdVv1ewwt2mY4LpuiquRFBZbJJdoszhUbqiRLLA/viewform",
+  registrationUrl: "https://forms.gle/rqfrLarAt5tQPXLXA",
 
   // Put your PDF in assets/brochure.pdf and keep this path,
   // OR paste a public HTTPS URL to your PDF:
