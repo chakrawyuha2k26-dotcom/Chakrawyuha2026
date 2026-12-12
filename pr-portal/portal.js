@@ -1,5 +1,5 @@
 import {initializeApp,deleteApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword,setPersistence,inMemoryPersistence} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword,setPersistence,inMemoryPersistence,updatePassword} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,collection,onSnapshot,runTransaction} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
 if (!firebaseConfig.apiKey || /^(YOUR_|PASTE_)/.test(firebaseConfig.apiKey)) { document.getElementById('status').textContent='Portal setup pending. Please contact the organising committee.'; throw new Error('Firebase configuration required'); }
@@ -46,4 +46,19 @@ $('importForm').onsubmit=async e=>{
  log.textContent+='Import complete.';
  }catch(err){log.textContent+='Stopped: '+(err.code||err.message)+'. Retry the same CSV after resolving the error; existing records are preserved.';}
  finally{if(secondary)await deleteApp(secondary);btn.disabled=false;}
+};
+
+$('activateForm').onsubmit=async e=>{
+ e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
+ let app2;
+ try{
+ const id=$('activateId').value.trim().toLowerCase(), code=$('activationCode').value, pass=$('newPassword').value;
+ if(!/^[a-z0-9._+-]+$/.test(id)||pass.length<12||pass===code||pass!==$('confirmPassword').value)throw Error('Use matching passwords of at least 12 characters, different from the activation code.');
+ app2=initializeApp(firebaseConfig,'activation-'+Date.now());const a=getAuth(app2);await setPersistence(a,inMemoryPersistence);
+ const cred=await signInWithEmailAndPassword(a,id+'@chakrawyuha.example',code);
+ await updatePassword(cred.user,pass);
+ await signOut(a);
+ e.target.reset();status('Password set successfully. Sign in using your CC code and new password.');
+ }catch(err){status('Activation failed: '+(err.code||err.message));}
+ finally{if(app2)await deleteApp(app2);b.disabled=false;}
 };
