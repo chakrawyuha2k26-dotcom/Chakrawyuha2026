@@ -460,3 +460,24 @@ $('importForm').onsubmit = async e => {
     button.disabled = false;
   }
 };
+
+for (const field of document.querySelectorAll('input[type="password"]')) {
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.textContent = 'Show password';
+  toggle.setAttribute('aria-controls', field.id);
+  toggle.setAttribute('aria-pressed', 'false');
+  toggle.style.cssText = 'width:auto;min-height:32px;padding:4px 10px;margin:5px 0 8px auto;display:block;background:transparent;color:#e8c47c;border:1px solid #9b7945;font-size:12px;';
+  field.insertAdjacentElement('afterend', toggle);
+  toggle.addEventListener('click', () => {
+    const show = field.type === 'password';
+    field.type = show ? 'text' : 'password';
+    toggle.textContent = show ? 'Hide password' : 'Show password';
+    toggle.setAttribute('aria-pressed', String(show));
+  });
+  field.form?.addEventListener('reset', () => {
+    field.type = 'password';
+    toggle.textContent = 'Show password';
+    toggle.setAttribute('aria-pressed', 'false');
+  });
+}
