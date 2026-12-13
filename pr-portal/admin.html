@@ -1,0 +1,103 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chakrawyuha | PR Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body data-mode="admin">
+<main>
+<header>
+<a class="back" href="../index.html">← BACK TO CHAKRAWYUHA</a>
+<img class="portal-logo" src="../assets/Chakslogonobg%27.png" alt="Chakrawyuha logo">
+<small>THE AWAKENING • MMXXVI</small>
+<h1>CHAKRAWYUHA 2K26</h1>
+<p>ADMIN PR RANKING PORTAL</p>
+</header>
+
+<section id="login" hidden>
+<h2>Admin Login</h2>
+<form id="loginForm">
+<label>Admin Email
+<input id="uid" required autocomplete="username" placeholder="Enter Admin Email">
+</label>
+<label>Password
+<input id="password" type="password" required autocomplete="current-password">
+</label>
+<button>Access Portal</button>
+</form>
+
+<details hidden style="display:none">
+<summary>New College? Create Account</summary>
+<form id="activateForm">
+<label>CC Code
+<input id="activateId" required autocomplete="username">
+</label>
+<label>Create Password
+<input id="newPassword" type="password" minlength="8" required autocomplete="new-password">
+</label>
+<label>Confirm Password
+<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password">
+</label>
+<button>Create Account</button>
+</form>
+</details>
+</section>
+
+<section id="college" hidden>
+<h2 id="collegeName"></h2>
+<p id="cc"></p>
+<div class="rank">
+<small>YOUR CURRENT PR RANK</small>
+<strong id="rank">—</strong>
+</div>
+</section>
+
+<section id="admin" hidden>
+<h2>Admin Dashboard</h2>
+<h3>Import Colleges</h3>
+<p>Upload CSV with name and ccCode columns.</p>
+<form id="importForm">
+<label>College CSV
+<input id="importFile" type="file" accept=".csv" required>
+</label>
+<button>Import Colleges</button>
+</form>
+<pre id="importLog" style="white-space:pre-wrap"></pre>
+
+<form id="updateForm">
+<label>College
+<select id="selection" required></select>
+</label>
+<label>Points to add or deduct
+<input id="points" type="number" step="1" required>
+</label>
+<button>Update Points and Ranks</button>
+</form>
+
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>College</th>
+<th>CC Code</th>
+<th>PR Points</th>
+</tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</section>
+
+<p id="status" role="status">Connecting to portal…</p>
+<button id="logout" hidden>Logout</button>
+<a href="../">Return to website</a>
+</main>
+<script type="module" src="portal.js"></script>
+</body>
+</html>
