@@ -28,6 +28,7 @@ const $ = id => document.getElementById(id);
 const status = msg => $('status').textContent = msg;
 const normalize = code => code.trim().toLowerCase();
 const domain = '@chakrawyuha.example';
+const adminMode = document.body.dataset.mode === 'admin';
 const validCode = code => /^[a-z0-9._+-]+$/.test(code);
 
 let stop = () => {};
@@ -60,7 +61,8 @@ $('loginForm').onsubmit = async e => {
 
   try {
     const id = normalize($('uid').value);
-    const email = id.includes('@') ? id : id + domain;
+    if (adminMode ? !id.includes('@') : !validCode(id)) throw Error('Invalid login ID');
+    const email = adminMode ? id : id + domain;
 
     await signInWithEmailAndPassword(
       auth, email, $('password').value
@@ -80,6 +82,7 @@ $('activateForm').onsubmit = async e => {
   button.disabled = true;
 
   try {
+    if (adminMode) throw Error('Registration is only available on the college portal.');
     const code = normalize($('activateId').value);
     const password = $('newPassword').value;
     const confirm = $('confirmPassword').value;
@@ -144,6 +147,10 @@ onAuthStateChanged(auth, async user => {
 
     if (g !== generation) return;
 
+    if (admin.exists() !== adminMode) {
+      status(adminMode ? 'Admin access required. Please logout.' : 'Please logout and use your college CC Code.');
+      return;
+    }
     if (admin.exists()) {
       $('admin').hidden = false;
 
