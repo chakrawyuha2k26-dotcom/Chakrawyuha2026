@@ -1,16 +1,59 @@
+
 rules_version = '2';
+
 service cloud.firestore {
- match /databases/{database}/documents {
-  function signedIn() { return request.auth != null; }
-  function admin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
-  match /admins/{uid} { allow get: if signedIn() && request.auth.uid == uid; allow list, write: if false; }
-  match /privateColleges/{uid} { allow read, write: if admin(); }
-  match /collegeRanks/{uid} {
-   allow get: if admin() || (signedIn() && request.auth.uid == uid);
-   allow list: if admin();
-   allow create, update: if admin() && request.resource.data.keys().hasOnly(['name','ccCode','rank']) && request.resource.data.keys().hasAll(['name','ccCode','rank']) && request.resource.data.name is string && request.resource.data.ccCode is string && request.resource.data.rank is int && request.resource.data.rank > 0;
-   allow delete: if admin();
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function admin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function ownCollege(code) {
+      return signedIn() &&
+        request.auth.token.email == code + '@chakrawyuha.example';
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /registrationCodes/{code} {
+      allow get: if true;
+      allow list: if admin();
+      allow create, update, delete: if admin();
+    }
+
+    match /privateColleges/{code} {
+      allow read, write: if admin();
+    }
+
+    match /collegeRanks/{code} {
+      allow get: if admin() || ownCollege(code);
+      allow list: if admin();
+
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly([
+          'name', 'ccCode', 'rank'
+        ])
+        && request.resource.data.keys().hasAll([
+          'name', 'ccCode', 'rank'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.ccCode is string
+        && request.resource.data.rank is int
+        && request.resource.data.rank > 0;
+
+      allow delete: if admin();
+    }
+
+    match /control/{id} {
+      allow read, write: if admin();
+    }
   }
-  match /control/{id} { allow read, write: if admin(); }
- }
 }
