@@ -239,7 +239,7 @@ $('updateForm').onsubmit = async e => {
   const delta = Number($('points').value);
   const button = e.target.querySelector('button');
 
-  if (!id || !Number.isSafeInteger(delta) || delta === 0) {
+  if (!id || !Number.isSafeInteger(delta) || $('points').value.trim() === '') {
     status('Enter valid points.');
     return;
   }
