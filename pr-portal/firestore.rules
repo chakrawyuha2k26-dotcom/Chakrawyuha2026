@@ -47,7 +47,7 @@ service cloud.firestore {
         && request.resource.data.name is string
         && request.resource.data.ccCode is string
         && request.resource.data.rank is int
-        && request.resource.data.rank > 0;
+        && request.resource.data.rank >= 0;
 
       allow delete: if admin();
     }
