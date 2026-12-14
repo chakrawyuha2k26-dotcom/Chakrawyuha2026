@@ -35,10 +35,10 @@ let stop = () => {};
 let generation = 0;
 
 function ranked(items) {
-  const sorted = [...items].sort((a,b) => b.points - a.points);
-  return sorted.map(c => ({
+  const sorted = [...items].sort((a,b) => b.points - a.points || String(a.ccCode).localeCompare(String(b.ccCode), 'en', {numeric:true}) || String(a.id).localeCompare(String(b.id)));
+  return sorted.map((c, i) => ({
     ...c,
-    rank: sorted.findIndex(x => x.points === c.points) + 1
+    rank: i + 1
   }));
 }
 
