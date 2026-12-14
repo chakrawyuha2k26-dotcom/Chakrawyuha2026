@@ -38,7 +38,7 @@ function ranked(items) {
   const sorted = [...items].sort((a,b) => b.points - a.points || String(a.ccCode).localeCompare(String(b.ccCode), 'en', {numeric:true}) || String(a.id).localeCompare(String(b.id)));
   return sorted.map((c, i) => ({
     ...c,
-    rank: i + 1
+    rank: c.points === 0 ? 0 : sorted.findIndex(x => x.points === c.points) + 1
   }));
 }
 
